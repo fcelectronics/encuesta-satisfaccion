@@ -1,0 +1,100 @@
+{
+  "type": "object",
+  "properties": {
+    "folio": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "string"
+    },
+    "empresa": {
+      "type": "string"
+    },
+    "representante": {
+      "type": "string"
+    },
+    "correo": {
+      "type": "string"
+    },
+    "lote": {
+      "type": "string"
+    },
+    "sede": {
+      "type": "string"
+    },
+    "operacion": {
+      "type": "string"
+    },
+    "lugar": {
+      "type": "string"
+    },
+    "funcionario": {
+      "type": "string"
+    },
+    "observaciones": {
+      "type": "string"
+    },
+    "c1": {
+      "type": "integer"
+    },
+    "c2": {
+      "type": "integer"
+    },
+    "c3": {
+      "type": "integer"
+    },
+    "c4": {
+      "type": "integer"
+    },
+    "c5": {
+      "type": "integer"
+    },
+    "c6": {
+      "type": "integer"
+    },
+    "c1_texto": {
+      "type": "string"
+    },
+    "c2_texto": {
+      "type": "string"
+    },
+    "c3_texto": {
+      "type": "string"
+    },
+    "c4_texto": {
+      "type": "string"
+    },
+    "c5_texto": {
+      "type": "string"
+    },
+    "c6_texto": {
+      "type": "string"
+    },
+    "promedio": {
+      "type": "number"
+    },
+    "minima": {
+      "type": "integer"
+    },
+    "consentimiento": {
+      "type": "boolean"
+    },
+    "enviado": {
+      "type": "string"
+    },
+    "pdf_nombre": {
+      "type": "string"
+    },
+    "pdf_base64": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "folio",
+    "empresa",
+    "correo",
+    "sede",
+    "pdf_nombre",
+    "pdf_base64"
+  ]
+}
