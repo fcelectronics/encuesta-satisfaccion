@@ -10,8 +10,11 @@ Formulario web para que los clientes de **Full Circle Electronics** califiquen e
 1. El cliente llena la encuesta y firma junto con el funcionario.
 2. La página genera el reporte PDF y el cliente puede descargarlo.
 3. La página envía las respuestas y el PDF al flujo de Power Automate "Encuesta de satisfacción - Procesar respuesta".
-4. El flujo guarda la respuesta en la lista de SharePoint `Encuestas_satisfaccion` y el PDF en la biblioteca `Encuestas PDF`.
-5. El flujo envía el PDF al correo del cliente, con copia oculta a INVMEX@fcelect.com (sede MÉXICO) o INVCOL@fcelect.com (COTA y MEDELLÍN).
+4. El flujo guarda el PDF en OPERATIONSLTA > INVCOTA1 > Encuestas de satisfaccion > COTA, MEDELLIN o MEXICO.
+5. El flujo agrega la respuesta al Excel de estadísticas: Colombia (Cota y Medellín) o México.
+6. El flujo envía el PDF al cliente desde INVCOL@fcelect.com (COTA y MEDELLÍN) o INVMEX@fcelect.com (MÉXICO), con copia al buzón de la sede.
+
+La lista de funcionarios por sede está en `config.js` y no lleva correos.
 
 ## Arquitectura
 - Frontend: HTML, CSS y JavaScript sin librerías externas, en GitHub Pages.
@@ -19,7 +22,8 @@ Formulario web para que los clientes de **Full Circle Electronics** califiquen e
 - Datos: SharePoint Online.
 
 ## Archivos
-- `config.js`: URL del flujo, sedes, criterios y marca de agua. Es el único archivo que se edita.
+- `config.js`: URL del flujo, sedes, criterios, funcionarios por sede y marca de agua. Es el único archivo que se edita.
+  No contiene contraseñas ni tokens: las credenciales viven en las conexiones de Power Automate.
 - `esquema-flujo.json`: esquema JSON para pegar en el disparador del flujo.
 - `index.html`, `app.js`, `pdf.js`, `estilos.css`, logos: la página.
 

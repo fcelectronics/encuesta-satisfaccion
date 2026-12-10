@@ -4,6 +4,7 @@ const $ = s => document.querySelector(s);
 const form = $('#encuesta');
 const enPrueba = !/^https:\/\//.test(cfg.PA_URL);
 let reinicio, urlPdf, folio;
+const representantes = cfg.REPRESENTANTES || [];
 const pads = {};
 
 function el(tag, props = {}, ...hijos) { const e = Object.assign(document.createElement(tag), props); e.append(...hijos); return e; }
@@ -27,6 +28,12 @@ for (const id of ['firma_cliente', 'firma_funcionario']) {
 }
 document.querySelectorAll('[data-borrar]').forEach(b => b.onclick = () => pads[b.dataset.borrar].limpiar());
 
+// Funcionarios de la sede elegida (la lista cambia cuando cambia la sede)
+const mismaSede = (a, b) => String(a || '').localeCompare(String(b || ''), 'es', { sensitivity: 'base' }) === 0;
+function llenarFuncionarios() {
+  const lista = representantes.filter(r => mismaSede(r.sede, form.sede.value)).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+  form.funcionario.replaceChildren(new Option(lista.length ? 'Seleccione…' : 'No hay funcionarios para esta sede', ''), ...lista.map(r => new Option(r.nombre, r.codigo)));
+}
 function limpiar() {
   clearTimeout(reinicio);
   const sede = form.sede.value;
@@ -38,11 +45,13 @@ function limpiar() {
   const elegida = cfg.SEDES.find(s => s.localeCompare(deEnlace, 'es', { sensitivity: 'base' }) === 0);
   let guardada = null; try { guardada = localStorage.getItem('sede'); } catch {}
   form.sede.value = elegida || (cfg.SEDES.includes(guardada) ? guardada : cfg.SEDES[0]);
+  llenarFuncionarios();
   form.querySelector('.error').textContent = '';
   folio = nuevoFolio();
 }
 
 function iniciar() {
+  form.sede.onchange = llenarFuncionarios;
   document.body.classList.toggle('con-marca', !!cfg.MARCA_AGUA);
   for (const [campo, lista] of [['sede', cfg.SEDES], ['operacion', cfg.OPERACIONES], ['lugar', cfg.LUGARES]])
     form[campo].replaceChildren(...(campo === 'sede' ? [] : [new Option('Seleccione…', '')]), ...lista.map(v => new Option(v, v)));
@@ -72,7 +81,7 @@ form.onsubmit = async e => {
   const x = {
     id: folio, creado: new Date().toISOString(), fecha: limpio('fecha'), empresa: limpio('empresa'), representante: limpio('representante'),
     correo: limpio('correo'), lote: limpio('lote'), sede: limpio('sede'), operacion: limpio('operacion'), lugar: limpio('lugar'),
-    funcionario: limpio('funcionario'), observaciones: limpio('observaciones'), calificaciones,
+    funcionario: form.funcionario.selectedOptions[0]?.text || '', observaciones: limpio('observaciones'), calificaciones,
   };
   const boton = e.submitter || form.querySelector('button:not([type])');
   boton.disabled = true; $('#enviando').hidden = false;
@@ -82,7 +91,9 @@ form.onsubmit = async e => {
     const nombrePdf = `encuesta-${folio}.pdf`;
     const datos = {
       folio, fecha: x.fecha, empresa: x.empresa, representante: x.representante, correo: x.correo, lote: x.lote,
-      sede: x.sede, operacion: x.operacion, lugar: x.lugar, funcionario: x.funcionario, observaciones: x.observaciones,
+      sede: x.sede, operacion: x.operacion, lugar: x.lugar, observaciones: x.observaciones,
+      funcionario: x.funcionario, funcionario_codigo: limpio('funcionario'),
+      funcionario_cargo: representantes.find(r => r.codigo === limpio('funcionario'))?.cargo || '',
       ...Object.fromEntries(calificaciones.map((n, i) => [`c${i + 1}`, n])),
       ...Object.fromEntries(calificaciones.map((n, i) => [`c${i + 1}_texto`, cfg.NIVELES[n - 1]])),
       promedio: Math.round(calificaciones.reduce((a, b) => a + b, 0) / calificaciones.length * 100) / 100,

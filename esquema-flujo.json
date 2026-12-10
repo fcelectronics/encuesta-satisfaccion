@@ -31,6 +31,12 @@
     "funcionario": {
       "type": "string"
     },
+    "funcionario_codigo": {
+      "type": "string"
+    },
+    "funcionario_cargo": {
+      "type": "string"
+    },
     "observaciones": {
       "type": "string"
     },
@@ -94,6 +100,7 @@
     "empresa",
     "correo",
     "sede",
+    "funcionario_codigo",
     "pdf_nombre",
     "pdf_base64"
   ]
