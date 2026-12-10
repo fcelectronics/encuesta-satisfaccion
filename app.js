@@ -88,7 +88,9 @@ form.onsubmit = async e => {
   try {
     const [lg, fc, ff] = await Promise.all([cargarLogo(), ReportePDF.jpeg(pads.firma_cliente.c, 600, 220), ReportePDF.jpeg(pads.firma_funcionario.c, 600, 220)]);
     const pdf = ReportePDF.generar(x, cfg.CRITERIOS, cfg.NIVELES, { Logo: lg, FirmaCliente: fc, FirmaFuncionario: ff }, { zona: cfg.ZONA_HORARIA });
-    const nombrePdf = `encuesta-${folio}.pdf`;
+    // Nombre del PDF: "Encuesta Recepción - Lote OV-123.pdf" o "Encuesta Entrega - Lote OV-123.pdf"
+    const lotePdf = x.lote.replace(/[\\/:*?"<>|#%]+/g, '-').replace(/^[\s.]+|[\s.]+$/g, '') || folio;
+    const nombrePdf = `Encuesta ${x.operacion} - Lote ${lotePdf}.pdf`;
     const datos = {
       folio, fecha: x.fecha, empresa: x.empresa, representante: x.representante, correo: x.correo, lote: x.lote,
       sede: x.sede, operacion: x.operacion, lugar: x.lugar, observaciones: x.observaciones,
