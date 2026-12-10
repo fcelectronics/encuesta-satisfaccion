@@ -2,7 +2,7 @@
 window.ENCUESTA = {
   // URL del disparador "Cuando se recibe una solicitud HTTP" del flujo de Power Automate.
   // Mientras diga PEGA_AQUI..., la página funciona en modo prueba: genera el PDF pero no envía nada.
-  PA_URL: 'PEGA_AQUI_TU_URL_DE_POWER_AUTOMATE',
+  PA_URL: 'https://default27814919cfb84fca96ceeabd202319.2e.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/03/workflows/a2c802462a0e4c5abb0fa80010d108ab/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=g1KAq00MX3WaQf5I2eDSaM9lIVhdztbIznRUSR4P17M',
   SEDES: ['COTA', 'MEDELLÍN', 'MÉXICO'],
   OPERACIONES: ['Recepción', 'Entrega'],
   LUGARES: ['En bodega', 'En sitio del cliente'],
