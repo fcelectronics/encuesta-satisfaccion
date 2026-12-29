@@ -114,16 +114,13 @@ function generar(x, criterios, niveles, imgs, { zona = 'America/Bogota' } = {}) 
   obs.forEach((l, k) => texto(l, M + 4, y - k * 12, 9.5, 'F1', x.observaciones ? '0 0 0' : GRIS));
   y -= obs.length * 12 + 22;
 
-  // Firmas
-  titulo('Firmas', y); y -= 14;
+  // Firma del cliente
+  titulo('Firma del cliente', y); y -= 14;
   const fW = (AN - 30) / 2, fH = fW * 220 / 600;
-  [['FirmaCliente', 'Firma del cliente', x.representante], ['FirmaFuncionario', 'Firma del funcionario', x.funcionario]].forEach(([img, rotulo, nombre], j) => {
-    const xx = M + j * (fW + 30);
-    c.push(`q ${fW.toFixed(2)} 0 0 ${fH.toFixed(2)} ${xx.toFixed(2)} ${(y - fH).toFixed(2)} cm /${img} Do Q`);
-    linea(xx, y - fH - 2, xx + fW, y - fH - 2, GRIS);
-    texto(rotulo, xx, y - fH - 14, 8, 'F1', GRIS);
-    texto(String(nombre || '').slice(0, 60), xx, y - fH - 26, 9.5, 'F2');
-  });
+  c.push(`q ${fW.toFixed(2)} 0 0 ${fH.toFixed(2)} ${M.toFixed(2)} ${(y - fH).toFixed(2)} cm /FirmaCliente Do Q`);
+  linea(M, y - fH - 2, M + fW, y - fH - 2, GRIS);
+  texto('Firma del cliente', M, y - fH - 14, 8, 'F1', GRIS);
+  texto(String(x.representante || '').slice(0, 60), M, y - fH - 26, 9.5, 'F2');
   y -= fH + 46;
 
   // Autorización y pie

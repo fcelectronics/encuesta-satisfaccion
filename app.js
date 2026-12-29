@@ -16,12 +16,12 @@ function nuevoFolio() { // ej. FCE-261209-1545-K7Q2: fecha, hora y 4 caracteres 
 }
 
 // Firmas en pantalla
-for (const id of ['firma_cliente', 'firma_funcionario']) {
+for (const id of ['firma_cliente']) {
   const c = document.getElementById(id), x = c.getContext('2d');
   const p = pads[id] = { c, trazos: 0, limpiar() { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); this.trazos = 0; } };
   let activo = false;
   const punto = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
-  c.onpointerdown = e => { activo = true; c.setPointerCapture(e.pointerId); x.lineWidth = 3; x.lineCap = 'round'; x.strokeStyle = '#111'; x.beginPath(); x.moveTo(...punto(e)); };
+  c.onpointerdown = e => { $('#error-cliente').textContent = ''; activo = true; c.setPointerCapture(e.pointerId); x.lineWidth = 3; x.lineCap = 'round'; x.strokeStyle = '#111'; x.beginPath(); x.moveTo(...punto(e)); };
   c.onpointermove = e => { if (!activo) return; x.lineTo(...punto(e)); x.stroke(); p.trazos++; };
   c.onpointerup = c.onpointercancel = () => { activo = false; };
   p.limpiar();
@@ -34,6 +34,26 @@ function llenarFuncionarios() {
   const lista = representantes.filter(r => mismaSede(r.sede, form.sede.value)).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
   form.funcionario.replaceChildren(new Option(lista.length ? 'Seleccione…' : 'No hay funcionarios para esta sede', ''), ...lista.map(r => new Option(r.nombre, r.codigo)));
 }
+// Dos páginas: información interna (funcionario) y encuesta (cliente)
+function paso(cual) {
+  $('#paso-interno').hidden = cual !== 'interno';
+  $('#paso-cliente').hidden = cual !== 'cliente';
+  window.scrollTo(0, 0);
+}
+function validar(contenedor) {
+  for (const campo of contenedor.querySelectorAll('input, select, textarea'))
+    if (!campo.checkValidity()) { campo.reportValidity(); return false; }
+  return true;
+}
+$('#continuar').onclick = () => {
+  $('#error-interno').textContent = '';
+  if (!validar($('#paso-interno'))) return;
+  const fecha = form.fecha.value.split('-').reverse().join('/');
+  $('#resumen').textContent = `${form.empresa.value.trim()} · Lote / OV ${form.lote.value.trim()} · ${form.operacion.value} · ${fecha}`;
+  paso('cliente');
+};
+$('#volver').onclick = () => paso('interno');
+
 function limpiar() {
   clearTimeout(reinicio);
   const sede = form.sede.value;
@@ -46,8 +66,9 @@ function limpiar() {
   let guardada = null; try { guardada = localStorage.getItem('sede'); } catch {}
   form.sede.value = elegida || (cfg.SEDES.includes(guardada) ? guardada : cfg.SEDES[0]);
   llenarFuncionarios();
-  form.querySelector('.error').textContent = '';
+  for (const e of form.querySelectorAll('.error')) e.textContent = '';
   folio = nuevoFolio();
+  paso('interno');
 }
 
 function iniciar() {
@@ -71,10 +92,11 @@ const aBase64 = blob => new Promise((ok, mal) => { const r = new FileReader(); r
 
 form.onsubmit = async e => {
   e.preventDefault();
-  const error = form.querySelector('.error');
+  const error = $('#error-cliente');
   error.textContent = '';
-  if (!form.reportValidity()) return;
-  if (Object.values(pads).some(p => p.trazos < 8)) { error.textContent = 'Faltan las firmas.'; return; }
+  if (!validar($('#paso-interno'))) { paso('interno'); validar($('#paso-interno')); return; }
+  if (!validar($('#paso-cliente'))) return;
+  if (pads.firma_cliente.trazos < 8) { error.textContent = 'Falta la firma del cliente.'; return; }
   const d = Object.fromEntries(new FormData(form));
   const limpio = k => String(d[k] || '').trim();
   const calificaciones = cfg.CRITERIOS.map((_, i) => Number(d[`c${i}`]));
@@ -83,11 +105,11 @@ form.onsubmit = async e => {
     correo: limpio('correo'), lote: limpio('lote'), sede: limpio('sede'), operacion: limpio('operacion'), lugar: limpio('lugar'),
     funcionario: form.funcionario.selectedOptions[0]?.text || '', observaciones: limpio('observaciones'), calificaciones,
   };
-  const boton = e.submitter || form.querySelector('button:not([type])');
+  const boton = e.submitter || form.querySelector('button[type=submit]');
   boton.disabled = true; $('#enviando').hidden = false;
   try {
-    const [lg, fc, ff] = await Promise.all([cargarLogo(), ReportePDF.jpeg(pads.firma_cliente.c, 600, 220), ReportePDF.jpeg(pads.firma_funcionario.c, 600, 220)]);
-    const pdf = ReportePDF.generar(x, cfg.CRITERIOS, cfg.NIVELES, { Logo: lg, FirmaCliente: fc, FirmaFuncionario: ff }, { zona: cfg.ZONA_HORARIA });
+    const [lg, fc] = await Promise.all([cargarLogo(), ReportePDF.jpeg(pads.firma_cliente.c, 600, 220)]);
+    const pdf = ReportePDF.generar(x, cfg.CRITERIOS, cfg.NIVELES, { Logo: lg, FirmaCliente: fc }, { zona: cfg.ZONA_HORARIA });
     // Nombre del PDF: "Encuesta Recepción - Lote OV-123.pdf" o "Encuesta Entrega - Lote OV-123.pdf"
     const lotePdf = x.lote.replace(/[\\/:*?"<>|#%]+/g, '-').replace(/^[\s.]+|[\s.]+$/g, '') || folio;
     const nombrePdf = `Encuesta ${x.operacion} - Lote ${lotePdf}.pdf`;

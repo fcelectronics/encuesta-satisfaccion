@@ -3,28 +3,37 @@
 <header><img src="logo-blanco.png" alt="Full Circle Electronics" class="logo"><span>Encuesta de satisfacción · OP-F-24</span></header>
 <main>
 <form id="encuesta" hidden novalidate>
-  <p class="intro">Apreciado cliente: para nosotros es muy grato mejorar cada día nuestro servicio, por eso lo invitamos a realizar esta breve encuesta.</p>
-  <section class="tarjeta rejilla">
-    <label>Nombre de la empresa<input name="empresa" maxlength="120" required></label>
-    <label>Nombre del representante<input name="representante" maxlength="120" required></label>
-    <label>Correo electrónico <small>(aquí le llegará la copia de sus respuestas)</small><input name="correo" type="email" maxlength="160" required></label>
-    <label>Fecha<input name="fecha" type="date" required></label>
-    <label>Número de lote / OV<input name="lote" maxlength="60" required></label>
-    <label>Sede<select name="sede" required></select></label>
-    <label>Operación<select name="operacion" required></select></label>
-    <label>Lugar del servicio<select name="lugar" required></select></label>
-  </section>
-  <section class="tarjeta"><h2>¿Cómo fue el servicio?</h2><div id="criterios"></div></section>
-  <section class="tarjeta">
-    <label>Observaciones y recomendaciones<textarea name="observaciones" maxlength="1500" rows="3"></textarea></label>
-    <label>Funcionario que atendió<select name="funcionario" required></select></label>
-    <div class="rejilla">
-      <div>Firma del funcionario<canvas id="firma_funcionario" width="600" height="220" aria-label="Firma del funcionario"></canvas><button type="button" class="sec" data-borrar="firma_funcionario">Borrar firma</button></div>
-      <div>Firma del cliente<canvas id="firma_cliente" width="600" height="220" aria-label="Firma del cliente"></canvas><button type="button" class="sec" data-borrar="firma_cliente">Borrar firma</button></div>
-    </div>
-    <label class="check"><input type="checkbox" name="consentimiento" required>Autorizo el tratamiento de mis datos personales para gestionar esta encuesta y enviarme una copia al correo indicado.</label>
-  </section>
-  <p class="error" role="alert"></p><button>Enviar encuesta</button>
+  <div id="paso-interno">
+    <section class="tarjeta">
+      <h2>Información del servicio</h2>
+      <p class="nota">Uso interno: la diligencia el funcionario de Full Circle antes de entregar el dispositivo al cliente.</p>
+      <div class="rejilla">
+        <label>Sede<select name="sede" required></select></label>
+        <label>Fecha<input name="fecha" type="date" required></label>
+        <label>Funcionario que atendió<select name="funcionario" required></select></label>
+        <label>Número de lote / OV<input name="lote" maxlength="60" required></label>
+        <label>Operación<select name="operacion" required></select></label>
+        <label>Lugar del servicio<select name="lugar" required></select></label>
+        <label>Nombre de la empresa<input name="empresa" maxlength="120" required></label>
+        <label>Nombre del representante<input name="representante" maxlength="120" required></label>
+        <label class="ancho">Correo electrónico del cliente <small>(aquí le llegará la copia de sus respuestas)</small><input name="correo" type="email" maxlength="160" required></label>
+      </div>
+    </section>
+    <p class="error" id="error-interno" role="alert"></p>
+    <button type="button" id="continuar">Continuar a la encuesta del cliente</button>
+  </div>
+  <div id="paso-cliente" hidden>
+    <p class="intro">Apreciado cliente: para nosotros es muy grato mejorar cada día nuestro servicio, por eso lo invitamos a realizar esta breve encuesta.</p>
+    <p class="resumen" id="resumen"></p>
+    <section class="tarjeta"><h2>¿Cómo fue el servicio?</h2><div id="criterios"></div></section>
+    <section class="tarjeta">
+      <label>Observaciones y recomendaciones<textarea name="observaciones" maxlength="1500" rows="3"></textarea></label>
+      <div class="firma-cliente">Firma del cliente<canvas id="firma_cliente" width="600" height="220" aria-label="Firma del cliente"></canvas><button type="button" class="sec" data-borrar="firma_cliente">Borrar firma</button></div>
+      <label class="check"><input type="checkbox" name="consentimiento" required>Autorizo el tratamiento de mis datos personales para gestionar esta encuesta y enviarme una copia al correo indicado.</label>
+    </section>
+    <p class="error" id="error-cliente" role="alert"></p>
+    <p class="acciones"><button type="submit">Enviar encuesta</button><button type="button" id="volver" class="sec">Volver a la información del servicio</button></p>
+  </div>
 </form>
 <section id="gracias" class="tarjeta" hidden><img src="logo-color.png" alt="" class="logo-tarjeta"><h1>¡Gracias por su respuesta!</h1><p id="folio"></p><p id="aviso-prueba" class="error" hidden>Modo prueba: falta configurar la URL de Power Automate, así que no se envió ningún correo.</p><p>Le enviaremos una copia de sus respuestas al correo que registró. También puede descargarla ahora.</p><p class="acciones"><a id="descargar" class="boton" href="#">Descargar mi reporte (PDF)</a><button id="nueva" class="sec">Nueva encuesta</button></p></section>
 </main><div id="enviando" class="enviando" hidden><div>Enviando encuesta…</div></div>

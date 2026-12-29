@@ -34,3 +34,8 @@ legend{font-size:1.05rem}.check{font-size:1.05rem}label small{font-weight:400;co
 @media (max-width:600px){.intro{font-size:1.08rem}header .logo{height:50px}}
 .enviando{position:fixed;inset:0;background:rgba(18,52,77,.55);display:flex;align-items:center;justify-content:center;z-index:20}
 .enviando div{background:#fff;border-radius:10px;padding:20px 28px;font-weight:600}
+/* Dos páginas: información interna y encuesta del cliente */
+.nota{color:#4d5d6c;margin:-4px 0 14px;font-size:.95rem}
+.rejilla .ancho{grid-column:1/-1}
+.resumen{color:#4d5d6c;margin:-6px 0 14px;font-size:.95rem}
+.firma-cliente{max-width:640px;margin:8px 0 12px}
