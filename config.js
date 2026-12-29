@@ -18,9 +18,9 @@ window.ENCUESTA = {
   // Funcionarios de FCE que atienden el servicio, por sede. Para agregar o quitar a alguien,
   // editar esta lista (no lleva correos: las copias llegan a INVCOL / INVMEX).
   REPRESENTANTES: [
-    { codigo: 'COT-01', nombre: 'German Guillermo Ramos Vizcaino', cargo: 'Coordinador de inventarios', sede: 'COTA' },
+    { codigo: 'COT-01', nombre: 'Miguel Angel Arias Fernandez', cargo: 'Inventory Assistant', sede: 'COTA' },
     { codigo: 'COT-02', nombre: 'Edwin Enrique Mejia Miranda', cargo: 'Líder de inventarios', sede: 'COTA' },
-    { codigo: 'COT-03', nombre: 'Freddy Fernanda Aldana Castro', cargo: 'Analista de inventarios y montacarguista', sede: 'COTA' },
+    { codigo: 'COT-03', nombre: 'Jair Giovanny Aponte Barbosa', cargo: 'Analista de inventarios', sede: 'COTA' },
     { codigo: 'COT-04', nombre: 'Jhon Fredy Barrios Morato', cargo: 'Analista de inventarios y montacarguista', sede: 'COTA' },
     { codigo: 'COT-05', nombre: 'Gustavo Rodrigo Andrades Gutierrez', cargo: 'Inventory Assistant', sede: 'COTA' },
     { codigo: 'COT-06', nombre: 'Yeison Sebastian Ahumada Rodriguez', cargo: 'Inventory Assistant', sede: 'COTA' },
